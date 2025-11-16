@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cheng Family Collage</title>
+<style>
+    body {
+        font-family: Times New Roman;
+        text-align: center;
+        margin-top: 50px;
+	font-size: 20px;
+}
+ #Next {
+  display: inline-block;
+  font-family: Times New Roman;
+  padding: 15px 25px;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  color: #000000;
+  background-color: #D9D9D9;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 9px #999;
+}
+
+#Next:active {
+  box-shadow: 0 5px #666;
+  transform: translateY(4px);
+  background-color:#BFBFBF;
+}
+
+#Next:disabled {
+  display: none;
+}
+    </style>
+</style>
+</head>
+<body>
+
+  <h1>Cheng Family Collage</h1>
+  <p id="randomTextDisplay"></p>
+  <button id="Next" onclick="displayRandomText()">NEXT</button>
+
+  <script>
+    const texts = [
+      "My grandfather serves as a medic in the United States military, though he never speaks much about it. When his elder sons turn eighteen, he breaks their toes so their feet won’t fit in the army boots and they won’t be conscripted.",
+      "It’s a Cheng family gathering and Aunt Lan is in the backyard punching a tree so she doesn’t punch Uncle Ming.",
+	"For years, I fall asleep with wired earbuds connecting my iPod nano to my young ears. When my parents lie to me about my Uncle Tien’s suicide—telling me that he died in his sleep, (strangled, I must hear somewhere) I stop.",
+	"I learn more about my grandfather’s emigration to the United States from his obituary than I do from him when he is alive, or from anybody else in the family.",
+	"Uncle Sing’s bills and parking tickets come in the mail. Uncle Ming’s student forms for my cousin Sunshine are sent to our address. Grandma and Grandpa’s financial forms arrive as well, even after Grandpa dies.",
+	"My cousin Jaden is dating a black girl and Uncle Ming embellishes his story with the n-word. His daughter Sunshine takes him outside to admonish him and we all watch through the massive screen doors.",
+	"Uncle Dai is rich because his son Gabriel sleeps in a twin bed with a racecar frame. Uncle Dai is rich because he buys me a giant unicorn stuffie.",
+	"Someone in the family adopts a pet squirrel. My grandfather becomes emotionally attached. They take the squirrel to the Disneyland hotel. Someone steps on it and it dies.",
+	"My father is nine years old and allowed to stay home from school if he gets on the ATV and patrols the property with his gun, protecting the house from my grandfather’s paranoia.",
+	"My mother has nightmares about trying to find a clean bathroom in the Cheng house, but it’s occupied, but there is no toilet paper, but there’s urine on the floor, but there’s shit stains on the seat.",
+	"My father has nightmares about running out of ammo for his guns, so when he wakes he buys another dozen cases.",
+	"I know hardly anything about my Chinese heritage, but I know that if there is a red envelope with my name on it, I am about to be a rich kid.",
+	"My father plans our family vacations around where he can get good dim sum. He cries when he gets zong that tastes the way his grandma used to make it.",
+	"My father attempts to renew his passport. He gets red-flagged and has to produce his parents’ receipts from 1971, the year he was born. Every time we go to the airport, he gets patted down.",
+	"My grandpa plants bamboo in the yard of the Stockton house and it overtakes the neighborhood. I take old stalks and play <em>Star Wars</em> with my cousins.",
+	"Uncle Dai has tattoos on his knuckles. I think they spell HOME.",
+	"My father tells me that the reason he and his eight siblings share the same first name is because in the part of China our family is from, it’s tradition to grant names generationally, differentiating each sibling by their middle names.",
+	"My father moves from California to Idaho. Uncle Ming and his daughter Sunshine follow. Then Uncle Sing. Then Grandma and Grandpa Cheng. Then Pak, Kari, and little Zoey. Then Great Aunt Mary and Great Uncle Gary. Then Aunt Mae, Uncle Chris, Ocean, Jaden, Summer, Chris, and Buddy. Next is Gabriel and Aunt Lan’s family. Soon enough there’s no one left in California.",
+	"My grandfather commits suicide via overdose the night before my 8th grade ISATs. In the morning, my mother tells me he died in his sleep.",
+	"Uncle Yin commits suicide when I am four years old. I ask my mother if he’ll go to heaven, and she tells me anyone who’s asked Jesus into their heart will go to heaven. I kneel by her bed and pray.",
+	"It’s the hottest summer on record in New Jersey and I sweat while we wait for the bus. We are visiting my Uncle Dai in the hospital. My dad swears he can hear us through the coma. At night, I chase lightning bugs that are new to my Idaho eyes while cicadas chirp in the background.",
+	"My grandma isn’t there for me when I’m a child because she’s too busy taking care of the grandchildren that actually need her. When I grow up, I’m not there for her when her cancer returns.",
+	"When my father is a child, the family buys five gallons of milk at a time and they’re all gone before the car arrives home, six boys drinking straight from the gallon in the back seats.",
+	"To save up for my mother’s engagement ring, my father buys a turkey and eats it every day for weeks, even after it’s gone bad. My mother says she’d rather he didn’t and just buy her a cheaper ring.",
+	"My father gets home from school and shoves a bare hand into the pot of spaghetti that’s been sitting on the counter for a week. <em>Mm</em>, dinner.",
+	"Grandma and Aunt Mary want to take me out to dinner. My brother is allowed to sit this one out because he is a boy and would be easily bored by the hours of talking. Unlike me, the hostage of their affections.",
+	"Seventy is an important number to Chinese people, or so I am told. My grandfather’s seventieth birthday is the first time I meet many of my aunts, uncles, and cousins from Guilin and Hawaii.",
+	"Uncle Ming picks up the three youngest children from their private Catholic school. In the bed of his truck is a giant painting of a woman in the nude. He is politely asked not to sign up for after-school pickup again.",
+	"My grandfather is a cardiologist making six figures when my father is a child. And yet, my father goes to school in hand-me-down shirts and second-hand shoes.",
+	"Aunt Wong Ye is a black belt and offers to teach my father a few karate moves. In his clumsiness, he breaks her shoulder the day before the national tournament.",
+	"Family legend has it that my great great grandfather was a village warlord, and that’s why my grandfather has the means to come to America on a scholarship.",
+	"Grandma and Aunt Mae take me shopping at the mall. Grandma fills a shopping cart with high-value accessories, expensive gadgets, and designer purses I know she’ll never use. Aunt Mae buys four pairs of $200 jeans, and I satisfy myself with a $12 dress I find on clearance.",
+	"Near the end of his life, my grandfather spends a lot of time in China, searching for answers that Western medicine cannot provide. In his last few days, he speaks only in Cantonese and writes all of his children out of his will.",
+	"Grandma spends her divorce settlement on jewelry from the shopping channel. When my mother and I come to visit, she takes us into her spare room and forces us to choose ugly, expensive souvenirs as tokens of her love.",
+	"When my father builds my grandmother a house in Idaho, he constructs a four-car garage. When she moves in, she parks the car outside and fills the garage with boxes and boxes of junk.",
+	"My parents organize a Cheng family camping trip. Aunt Mae chooses that particular weekend to relapse, and my parents end up watching her four youngest children while I jet ski with her two oldest.",
+	"I think of my father as one of nine children, but really he is one of eleven. My grandfather married and had two children before he met my grandmother. I have never met my father’s two oldest brothers, and three of his other brothers have died, so really I only have five aunts and uncles on my father’s side.",
+	"I grow up with one brother and one cousin who I consider a sort of sister. The older kind that lies to you a lot, but you let her do it because you know her mother left and her father is...well, her father is Uncle Ming.",
+	"I have cousins named Sunshine, Ocean, and Summer. When I am little, I consider having a daughter and naming her River. It doesn’t take me long to change my mind.",
+	"I am twenty-two when <em>Roe v. Wade</em> is overturned, and the only reason I can stand to attend the Cheng family reunion on that day is because my cousin Sunshine promises to be there and let me bitch about the rest of the family if I need to.",
+	"My cousin Sunshine and her boyfriend Alex let me hitch a ride with them to the Cheng party at my father's house. On the way, I bitch about how racist my parents are. Later that evening, the three of us share a look when my father asks Alex if he has to work with any Mexicans in his construction job. It sucks, but I feel relieved that someone else is finally seeing what I see.",
+	"Cheng family gatherings, despite their chaos, or perhaps because of it, are actually preferable to most of the other family gatherings I’ve attended. Because there’s so much going on, it doesn’t matter if you come well-dressed, if your elbows are on the table, if you’re in a bad mood. There’s always much bigger fish to fry, so unless you’re actively having a psychotic break, you’re the least of anyone’s worries.",
+	"At the Cheng house there are two kinds of things on the walls: nicely framed platinum <em>Deftones</em> albums and handfuls of photographs in clear plastic sandwich bags thumbtacked to the wall.",
+	"My father gets some pretty nasty food poisoning from one of the handful of Chinese restaurants in town. He goes to work, stomach rolling, and asks one of his coworkers to grab him a few corndogs to help settle his stomach. The next day, he eats the leftover Chinese food for lunch.",
+	"One of his older brothers punches a hole in the wall of my father’s bedroom, so my father has a place to throw his brothers’ action figures when he gets angry.",
+	"My grandfather takes the family on a lot of trips that align with his cardiology conferences. My father stays home from trips to Paris, London, Hong Kong so he can be alone, clean the kitchen, and have it stay clean for more than five minutes afterward.",
+	"Great grandmother tells Aunt Michelle that my father is gay—I suspect because he keeps his room clean and isn’t a troublemaker as a child. Twenty-five years into a loving marriage with my mother, Aunt Michelle confesses she always believed my father was gay.",
+	"I have always been told my grandfather’s village in China is in the South, in the heat, where the mountains that go straight up and down are. I don’t know its name.",
+	"The most moving speeches at my grandfather’s funeral are from his patients, not his family. He healed their hearts and broke ours. That’s why his gravestone says \"beloved physician\" and my uncle’s says \“loving son.\”",
+"Aunt Mae and (soon-to-be) Uncle Chris are getting married in my backyard. Great Uncle Gary and Great Aunt Mary show up four hours early. The bride and groom show up an hour late. Eventually, Uncle Ming, who officiates, pronounces them married by the powers invested in him \“by some certificate he printed out from the internet.\” During the reception, \“Low\” by Flo Rida plays and my father shakes his head, walking over to the iPod to skip the song, determined not to hear his little sister dance to \“apple bottom jeans.\”",
+"Freshman year of college, I introduce myself to my cultural anthropology class. \“My name is Abby Cheng.\” The professor pauses, looks at my white body and white features. \“Cheng?\” she asks. \“Explain.\”",
+"When I learn Uncle Dai is in a coma, I write him a letter. I spell his name \“Uncle Dae\” and in my head I try not to think of him as \“Uncle Die.\”",
+"Before my mother marries my father, she has a nightmare that my father has an evil twin. There is \“Chi\” and there is \“Wan.\” One is good and one is evil, but she can’t know which is which.",
+"All Cheng family gatherings include a wheelchair or two. It started out of necessity. First Grandpa, then Aunt Lan needed them, and now Grandma. But it’s evolved to be a tradition of sorts. Older cousins push younger ones around, popping wheelies and \“accidentally\” letting go of the handles at the top of the hill.",
+"\“Hey Chi, I hear you’re dating my sister!\” one of my dad’s coworkers says, but he has his \“Chi Chengs\” confused. The one dating his sister is my Uncle Sing. \“My wife might have something to say about that!\” my father retorts.",
+"I haven’t seen Aunt Lan in at least three years. I come up to her for a hug and she greets me with \“I didn’t know your father supported ICE. Dude, that sucks.\” I am shocked by the revelation, but even more shocked at the way I am being informed.",
+"My father is writing a book about his childhood. His working title is \“So I’m Burning the Dog.\” He promises my grandma he won’t publish it until after she dies.",
+"\“Who left these dishes in the sink?\” my great grandma asks in her thick Cantonese accent. <em>Nah-me!</em> Nine grandchildren reply. \“Who forgot to feed the dogs?\” <em>Nah-me!</em> \“Who left the screen door open?\” <em>Nah-me!</em> \“Who is this Nah-me person?\” my great grandma demands to know. \“They are such a slob!\”",
+"My father’s best friend from high school is selling a woman a car 500 miles from her hometown. \“Railroad Flats?\” he confirms. \“My best friend grew up there.\” She is tickled. The town has a population of about 300 people. \“What was their last name?\” she asks. \“Cheng?!\” she is confounded when she hears the answer. \“You mean the crazy people with the house that had all the bullet holes in it when they moved out?\”",
+"On my grandfather’s seventieth birthday, I meet my cousins Jory and Ming-Ming. \“Oh, like the Wonderpet!\” I exclaim.",
+"When immigration asks my grandfather where he’d like to study in the United States, he says \“somewhere cold\” and they send him to Montana. It must be colder than he desires, because he eventually makes his way to California.",
+"My father introduces himself as \“Chi.\” \“Steve?\” people ask. \“Cheese?\” Now, when the barista asks for his name, he answers, \“Bob.\”",
+"My grandfather curates a library of hundreds, maybe thousands of physicians textbooks. \“Look here,\” he gathers all his children one day, making sure they remember the exact textbook he places a small cash fortune inside. \“In case of emergencies.\” Most of the emergencies have since passed, but decades later, Uncle Ming searches the many books for the fortune he did not get in my grandfather’s will.",
+"I am seventeen and unafraid to come out to my father’s side of the family, perhaps because I know they don’t know me well enough to give a shit. I let my father tell his siblings in a group chat: \“Abby likes girls.\” The next time I see Aunt Mae, she tells me she likes girls too.",
+"Cousin Jaden and his fiancé Kamara invite my partner and me to their wedding. Uncle Chris officiates, and when the vows are over, he says \“And, you guys are already married; you can kiss!\” At the reception, we learn that, after converting to Christianity, Jaden and Kamara decided to elope before moving in together, to avoid \“living in sin.\” My partner and I toast to our beloved life of sin.",
+"When my father is a boy and he introduces himself to the class as \“Chi Cheng,\” the other boys make cash register sounds at him for the rest of the day: \“Cha-ching! Cha-ching! Cha-ching!\”",
+"My grandmother traces the lines on the palm of my hand that form an \“M.\” She tells me I am lucky, this means I will have money throughout my life.",
+
+    ];
+
+    function displayRandomText() {
+      const randomIndex = Math.floor(Math.random() * texts.length);
+      const randomText = texts[randomIndex];
+
+      texts.splice(randomIndex, 1);
+
+      document.getElementById("randomTextDisplay").innerHTML = randomText;
+
+      if (texts.length == 0) {
+        document.getElementById("Next").setAttribute("disabled", true);
+      }
+    }
+
+
+    // Display initial random text when the page loads
+    displayRandomText();
+  </script>
+
+</body>
+</html>
